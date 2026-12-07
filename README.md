@@ -41,7 +41,7 @@ Agents do the coding legwork, but at the end of the day, _you still own the resu
 1. **`kantan-start-feature`** — name the feature, confirm the working branch and the base branch, capture _your_ requirements as an IDEA.
 2. **`kantan-plan-feature`** — read the idea + prior docs + repo conventions, ask clarifying questions (never assume), write a plan, and wait for your approval.
 3. **`kantan-backend-tdd`** — implement Rails code with TDD; keep RSpec (or the detected suite) and RuboCop (if present) green; regenerate `db/schema.rb` from a clean database so its diff contains only this branch's migrations.
-4. **`kantan-frontend`** — implement React changes following the frontend repo's stack; run its formatter then linter.
+4. **`kantan-frontend`** — implement React changes following the frontend repo's stack; write interface copy that names outcomes and drops AI filler; run its formatter then linter.
 5. **`kantan-review-feature`** — expert Rails + React review of the changes against the plan, conventions, and best practices; Critical/Major findings block finishing.
 6. **`kantan-finish-feature`** — write a "how it was built" doc and fold new reusable patterns into each repo's conventions file.
 
@@ -122,6 +122,13 @@ Pull the latest version into the tool you installed it in:
 - **The schema file is regenerated, never trusted.** Running `db:migrate` on a shared development database leaks other branches' tables into `db/schema.rb`. Before the suite runs, the backend skill runs a bundled script that rebuilds the _test_ database from the base branch's schema, runs only this branch's migrations there, and dumps the result. The development database is never touched, the test database is rebuilt on the next test run anyway, and a failure restores the previous file. The review and finish steps re-run the same script as a check.
 - **Brainstorming is an optional step.** Kantan shows you multiple approaches to an idea and names where they disagree. You still need to decide which attributes to include in the idea. Hosts without subagents (Cursor, Codex) run the three in sequence.
 - **No heavy anti-rationalization prompting / no hooks** — kept lean on purpose; skills rely on native, description-based activation.
+
+## Credits
+
+Kantan Dev builds on ideas from two other plugins:
+
+- **[Superpowers](https://github.com/obra/superpowers)** by Jesse Vincent: an agentic skills framework and software development methodology. It inspired Kantan's skill-based feature workflow.
+- **[Impeccable](https://github.com/pbakaus/impeccable)** by Paul Bakaus: a design vocabulary for coding agents. Its UX writing guidance inspired the interface copy rules in `kantan-frontend` and the copy check in `kantan-review-feature`.
 
 ## License
 

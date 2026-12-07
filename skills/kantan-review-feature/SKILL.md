@@ -45,6 +45,7 @@ Check each changed file against the entry file and every topic file whose scope 
 - Stable list keys (no bare index); effect dependencies correct; no stale closures; cleanup where needed.
 - HTTP via the repo's wrapper; API paths centralized; FormData uploads do not set `Content-Type`.
 - Loading/error states handled; PropTypes/types present; no stray `console.log` or dead code.
+- **Interface copy:** check every new or changed string the user reads against the **Interface copy** section of `<kantan-frontend skill directory>/SKILL.md`. Include text the backend returns for display, such as validation and flash messages. Search the added lines and new files for em dashes (`—`, `&mdash;`) in that text. Copy that misleads the user is **Major**: a button that names the wrong outcome, an error with no way to recover, or a fact nobody supplied. Other copy findings are **Minor**.
 
 **Contract (backend ↔ frontend)**
 - Frontend payloads, param names, and response handling match the backend endpoints (shapes, nesting, status codes).

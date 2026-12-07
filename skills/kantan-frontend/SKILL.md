@@ -1,6 +1,6 @@
 ---
 name: kantan-frontend
-description: Use when implementing React frontend changes — components, hooks, pages, or UI. Follows the frontend repo's own stack and conventions, and keeps the formatter and linter clean.
+description: Use when implementing React frontend changes — components, hooks, pages, UI, or interface copy. Follows the frontend repo's own stack and conventions, and keeps the formatter and linter clean.
 ---
 
 # Frontend Implementation
@@ -28,6 +28,25 @@ Apply these unless the repo's conventions say otherwise — **repo conventions a
 - **Defer data fetching** in tabs/drawers until they open; remount via `key` to reset local state when the entity changes.
 - **Optimistic updates** should revert on error.
 - Don't introduce new state libraries without discussion.
+
+## Interface copy
+
+Every string the user reads is part of the feature: labels, buttons, headings, helper text, validation, toasts, empty and loading states, `aria-label`, and `alt`. The repo's copy guide and its existing screens win over these rules. Reuse the terms they already use.
+
+- **No filler around headings.** Do not put a small tag line above a heading. Do not put a subtitle under a heading that repeats it. Do not open a page with a sentence that describes the page ("Here you can manage your invoices."). Keep extra text only when it tells the user something new.
+- **Name things plainly.** A button says what it does: "Send invoice", not "Submit" or "OK". A confirmation dialog and its button use the same verb: "Delete project?" and "Delete project". Every form field has a visible label; placeholder text alone is not enough. One concept keeps one name across the app.
+- **Help the user recover.** An error says what failed and how the user can fix it: "Couldn't save. Check your connection and try again.", not "Something went wrong." Do not show raw error codes, stack traces, or backend field names. Do not guess a cause the code cannot know. A validation message names the fix: "Enter a date after the start date."
+- **Explain empty and waiting states.** An empty list says why it is empty and offers the next step ("No invoices yet" with a "Create invoice" button). A search or filter with no results offers to clear it. A loading message says what the app is doing ("Importing 240 rows"). Show a progress number only if the code knows it.
+- **Drop the AI tells.**
+  - No em dashes (`—`). Use a period, comma, or colon.
+  - No hype words: seamless, effortless, powerful, robust, cutting-edge, elevate, empower, unlock, supercharge, streamline, leverage, delve. Say what the feature does.
+  - No lines that stage a contrast for drama ("This isn't a dashboard. It's your command center."). No groups of three adjectives ("fast, simple, and secure").
+  - No emoji and no exclamation marks, unless the repo already uses them.
+  - No jokes or playful text near errors, money, permissions, or deleted data.
+- **Do not invent facts.** Numbers, names, prices, and product claims come from the plan or the user. If text needs a fact you do not have, ask.
+- **Build for translation and real data.** Write each message as one string with placeholders, not joined pieces (`"You have " + count + " items"`). Handle plurals, and long names, emails, and amounts, without breaking the layout.
+
+Cut any word the meaning does not need.
 
 ## Before frontend work is done
 
