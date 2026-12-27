@@ -32,6 +32,8 @@ Write every document and chat message from this skill in **ASD-STE100 Simplified
 
    **Attribute every decision the plan records.** Mark the ones the user made (their answers in step 2) as theirs; everything else is your proposal. Only the user's decisions count as settled during `kantan-review-feature` — your own reasoning stays open to challenge there, so do not present it as agreed.
 
+   **Do not draft interface text in the plan.** Say what the user must decide or be warned about, for example "warn that the reset removes the certification". Do not write "the dialog states these results", because the plan's sentences then end up on the screen. `kantan-frontend` writes the words. Quote exact text only when the user gave it.
+
    **Every plan MUST end with these two tasks — they are part of the plan, not optional extras:**
    1. **Code review** — run `kantan-review-feature`. Produces `.kantan-dev/reviews/YYYYMMDD_feature_name.md` with a `Verdict: APPROVED` line. Critical/Major findings block completion.
    2. **Finish** — run `kantan-finish-feature` (implementation doc + conventions updates).

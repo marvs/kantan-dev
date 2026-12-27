@@ -45,7 +45,7 @@ Check each changed file against the entry file and every topic file whose scope 
 - Stable list keys (no bare index); effect dependencies correct; no stale closures; cleanup where needed.
 - HTTP via the repo's wrapper; API paths centralized; FormData uploads do not set `Content-Type`.
 - Loading/error states handled; PropTypes/types present; no stray `console.log` or dead code.
-- **Interface copy:** check every new or changed string the user reads against the **Interface copy** section of `<kantan-frontend skill directory>/SKILL.md`. Include text the backend returns for display, such as validation and flash messages. Search the added lines and new files for em dashes (`—`, `&mdash;`) in that text. Copy that misleads the user is **Major**: a button that names the wrong outcome, an error with no way to recover, or a fact nobody supplied. Other copy findings are **Minor**.
+- **Interface copy:** gets its own pass and its own section in the report. See **Check the interface copy**.
 
 **Contract (backend ↔ frontend)**
 - Frontend payloads, param names, and response handling match the backend endpoints (shapes, nesting, status codes).
@@ -57,6 +57,16 @@ Anything a tool can settle must come from running that tool *during the review* 
 - **Every offense or failure the tool reports is a finding.** An offense on a line this branch touched is **Major**. An offense elsewhere in a file this branch touched is a finding too — downgrade it only after *proving* it pre-dates the branch (stash the change or run the tool on the merge base) and recording that comparison. Unproven means it is yours.
 - **Schema file:** from the backend root, run the schema regeneration script bundled with `kantan-backend-tdd` (`<kantan-backend-tdd skill directory>/scripts/regenerate_schema.sh <base-branch>`, base branch from the `Branches` section of the IDEA). If its last line starts with `updated:`, the schema file did not match this branch's migrations — that is a **Major** finding. The script leaves the corrected file in place; re-run the suite against it.
 - **A finding you don't intend to fix is still a finding.** "Pre-existing", "out of scope", "the fix would bury the real change", "better as its own cleanup" are recommendations to the user, not verdicts you may issue. Record them and let the user decide.
+
+## Check the interface copy
+
+No linter covers wording, so it gets its own pass. Searches that find nothing do not finish this pass. Step 3 does.
+
+1. Open `<kantan-frontend skill directory>/SKILL.md` and read its **Interface copy** section now, with the before and after pairs. Do not work from memory or from a summary of this session.
+2. **Search** the added lines and new files for what that section bans by character or word: em dashes (`—`, `&mdash;`), semicolons, exclamation marks, emoji, and the hype words. Count only hits in text that a user reads. Record each command and its result.
+3. **Judge every new or changed sentence that a user reads:** helper text, tooltips, lines above lists, option descriptions, dialogs, empty states, toasts, errors, and text the backend returns for display, such as validation messages. Put each one in a table with `path:line`, the text, and **keep**, **rewrite**, or **remove**. Check its length first. Then ask: does it help the user with this task, or does it explain the system? Give the new text for each rewrite, written by the rules of that section and not in Simplified Technical English. List a label or a button only when it must change.
+4. **Each rewrite or remove is a Major finding.** The fix is cheap, and a Minor finding ships as it is. Text that the user wrote is settled: mark it **keep** and cite the source.
+5. **Write the results into the review file before you move on.** A long session gets summarized, and a result that is not in the file is lost.
 
 ## Write it in plain English
 
@@ -74,8 +84,10 @@ Write every document and chat message from this skill in **ASD-STE100 Simplified
 Produce a report grouped by severity. For each finding give `repo path:line`, what is wrong, and the fix.
 
 - **Critical** — bugs, security holes, data loss, or missing plan items. **Blocks finishing.**
-- **Major** — convention violations, N+1s, missing tests, contract mismatches. **Blocks finishing.**
+- **Major** — convention violations, N+1s, missing tests, contract mismatches, interface copy to rewrite or remove. **Blocks finishing.**
 - **Minor / Nit** — style, naming, small improvements. Advisory.
+
+**Interface copy** is a required section in every report. It holds the searches with their results, then the table of sentences. If the branch changes no text that a user reads, the section says so in one line.
 
 Two further sections are required whenever they have content — and an item belongs in one of them only if it meets that section's bar:
 
@@ -84,7 +96,7 @@ Two further sections are required whenever they have content — and an item bel
 
 **Save the report** to `<backend-root>/.kantan-dev/reviews/YYYYMMDD_feature_name.md` (same slug as the idea/plan) and end it with an explicit verdict line:
 
-- `Verdict: APPROVED` — only when zero Critical/Major findings remain **and** the test and lint runs recorded above are green, or every remaining offense is proven pre-existing and listed under "Deferred".
+- `Verdict: APPROVED` — only when zero Critical/Major findings remain, the **Interface copy** section is complete, **and** the test and lint runs recorded above are green, or every remaining offense is proven pre-existing and listed under "Deferred".
 - `Verdict: BLOCKED` — otherwise, with the open blocking findings listed above it.
 
 This file is required by `kantan-finish-feature` — finishing cannot proceed without it.

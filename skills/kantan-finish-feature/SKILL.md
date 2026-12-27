@@ -13,6 +13,7 @@ Before anything else, read `<backend-root>/.kantan-dev/reviews/YYYYMMDD_feature_
 
 - If the file **does not exist**, STOP — the feature has not been reviewed. Run `kantan-review-feature` first, then return here.
 - If the file exists but its verdict is **not** `Verdict: APPROVED`, STOP — blocking findings remain. Resolve them via the review loop first.
+- If it has **no "Interface copy" section**, STOP — the copy check did not run, whatever the verdict says. Run **Check the interface copy** from `kantan-review-feature`, then return here.
 - If it has a **"Deferred — needs your call"** section, repeat those items to the user now, in your own message, before writing anything. They are decisions the review left open; do not let them pass as closed just because the verdict is `APPROVED`.
 - Do not skip this gate on your own judgment; only an explicit user instruction can override it.
 
@@ -58,6 +59,8 @@ Purpose: future agent sessions read these for context. Be concrete.
 ## 2. Update conventions
 
 Review the changes for anything **generic and reusable**: new service/controller/model patterns, testing helpers, component/API/state patterns, library integrations, migration conventions. Test each candidate: would it apply to a feature that does not exist yet? If not, it is a feature fact — it goes in the step 1 doc, not in the conventions. One exception: a recipe for a recurring change to one subsystem becomes a narrowly scoped topic file (under `domain/` if the repo has that folder).
+
+**Record the wording the user corrected.** If the user rewrote interface text during this feature, the before and after pairs are a convention too. Put them in the frontend repo's topic file for interface copy, and create that file if there is none. Otherwise the next feature repeats the old wording.
 
 Backend patterns go in the backend repo; frontend patterns go in that frontend's repo.
 
